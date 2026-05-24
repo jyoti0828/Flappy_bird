@@ -4,8 +4,6 @@
 
 ## 📸 Preview
 
-> 📸 Preview
-
 Experience the gameplay of the Flappy Bird Java clone below.
 
 ### Gameplay Screenshot 1

@@ -1,5 +1,7 @@
+target/
+*.class
+*.jar
+*.db
 .idea/
 .vscode/
-bin/
-out/
 *.iml

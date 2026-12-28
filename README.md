@@ -26,89 +26,67 @@ The game runs in a desktop window and faithfully replicates the core experience 
 
 ## ✨ Features
 
-- 🐦 Smooth bird physics with gravity and jump mechanics
-- 🌿 Randomly generated pipe obstacles
-- 🏆 Real-time score tracking
-- 💥 Collision detection
-- 🔁 Restart on game over
-- 🖥️ Runs entirely as a desktop Java application
+- Gravity physics, collision detection and rising speed
+- Top-10 leaderboard saved in SQLite (JDBC)
+- Portrait and landscape views
+- Pause and autopilot modes (bot runs are not saved)
+- Game logic separated from Swing and covered by JUnit 5 tests
+- GitHub Actions runs the build and tests on every push
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Technology           | Purpose                     |
-| -------------------- | --------------------------- |
-| **Java**             | Core language               |
-| **Java Swing / AWT** | GUI rendering & game window |
-| **VS Code**          | Development environment     |
+Java 17, Swing/AWT, SQLite (JDBC), Maven, JUnit 5, GitHub Actions
 
 ---
 
 ## 🚀 Getting Started
 
-### Prerequisites
+You need JDK 17 or higher and Maven.
 
-- **Java JDK 8 or higher** — [Download here](https://www.oracle.com/java/technologies/downloads/)
-- **VS Code** (optional) — [Download here](https://code.visualstudio.com/) with the [Extension Pack for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack)
-
-Verify your Java installation:
-
-```bash
-java -version
-javac -version
 ```
-
-### Installation & Run
-
-```bash
-# 1. Clone the repository
 git clone https://github.com/jyoti0828/Flappy_bird.git
 cd Flappy_bird
-
-# 2. Compile the source files
-javac -d bin src/*.java
-
-# 3. Run the game
-java -cp bin App
+mvn package
+java -jar target/flappybird.jar
 ```
 
-> **Using VS Code?** Open the project folder and click the **Run** button (▶) above the `main` method — no terminal needed.
+Scores are stored in `~/.flappybird/scores.db`.
 
 ---
 
 ## 🎮 How to Play
 
-| Action          | Control               |
-| --------------- | --------------------- |
-| Jump            | `Space` / Mouse Click |
-| Start / Restart | `Space` / Mouse Click |
-
-- The bird falls continuously due to gravity — keep pressing to stay airborne.
-- Fly through the gaps between the pipes without hitting them.
-- Each pipe passed earns **+1 point**.
-- Hitting a pipe or the ground ends the game.
+| Action | Control |
+| --- | --- |
+| Start / Jump / Continue | `Space` or mouse click |
+| Pause | `P` |
+| Portrait / landscape (start screen) | `L` |
+| Autopilot | `A` |
 
 ---
 
 ## 📁 Project Structure
 
 ```
-Flappy_bird/
-├── src/        # Java source files (game logic, rendering, physics)
-├── bin/        # Compiled .class output (auto-generated, do not edit)
-└── README.md
+src/main/java/flappybird/
+  GameModel, GameState          rules and state (no Swing)
+  Entity, Bird, Pipe, PipePair  game objects
+  GamePanel, InputController    drawing and input
+  ScoreRepository, SqliteScoreRepository
+  Autopilot, App
+src/main/resources/             images
+src/test/java/flappybird/       tests
 ```
 
 ---
 
 ## 🚧 Future Improvements
 
-- [ ] Add sound effects and background music
-- [ ] Persistent high score saving
-- [ ] Difficulty levels (speed increases over time)
-- [ ] Animated sprites for the bird and background
-- [ ] Main menu screen
+- [ ] Sound effects
+- [ ] Animated sprites
+- [ ] Selectable difficulty levels
 
 ---
 
